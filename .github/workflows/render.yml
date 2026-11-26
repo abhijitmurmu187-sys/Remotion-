@@ -1,0 +1,35 @@
+name: Render Remotion Video
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render Video
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: test-project/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: ./test-project
+        run: npm ci
+
+      - name: Render Video
+        working-directory: ./test-project
+        run: npx remotion render Video.tsx TextAnimation output.mp4
+
+      - name: Upload Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-video
+          path: test-project/output.mp4

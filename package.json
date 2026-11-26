@@ -1,0 +1,19 @@
+{
+  "name": "test-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "remotion:studio": "remotion studio",
+    "remotion:render": "remotion render"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/video": "^4.0.350",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547"
+  }
+}
